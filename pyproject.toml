@@ -1,0 +1,45 @@
+[project]
+name = "python-ai-test-suite"
+version = "0.1.0"
+description = "Tests for an AI assistant that sorts security alerts, with the key tests written by hand"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+check = "checker.check:main"
+check-written = "checker.check:main_written_only"
+gate = "checker.gate:main"
+record = "alert_triage.record:main"
+who-wrote = "checker.who_wrote:main"
+
+[dependency-groups]
+dev = ["mypy>=1.13", "pytest>=8.3", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/alert_triage", "src/checker"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests/claude"]
+
+[[tool.mypy.overrides]]
+# Harry writes this file in exercise 6, so it may not exist yet.
+module = "alert_triage.scoring"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
